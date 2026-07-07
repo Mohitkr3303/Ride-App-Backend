@@ -1,4 +1,3 @@
-import { status } from "init";
 import { RideDetails } from "../Models/rideDetails.model.js";
 import { ApiError } from "../Utils/ApiError.js";
 import { AsyncHandler } from "../Utils/AsyncHandler.js";
