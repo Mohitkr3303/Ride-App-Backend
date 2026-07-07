@@ -3,7 +3,7 @@ import { RiderRequest } from "../Models/requestRide.model.js";
 import { RideDetails } from "../Models/rideDetails.model.js";
 import { ApiError } from "../Utils/ApiError.js";
 import { ApiResponse } from "../Utils/ApiResponse.js";
-import { AsyncHandler } from "../Utils/asyncHandler.js";
+import { AsyncHandler } from "../Utils/AsyncHandler.js";
 import polyline from "@mapbox/polyline";
 
 export const updatePaymentMethod = AsyncHandler(async (req, res) => {

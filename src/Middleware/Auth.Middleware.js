@@ -1,7 +1,7 @@
 import { Driver } from "../Models/driver.model.js";
 import { User } from "../Models/User.model.js";
 import { ApiError } from "../Utils/ApiError.js";
-import { AsyncHandler } from "../Utils/asyncHandler.js";
+import {AsyncHandler} from "../Utils/AsyncHandler.js";
 import jwt from "jsonwebtoken";
 
 export const verifyJWT = AsyncHandler(async (req,_,next)=>{
