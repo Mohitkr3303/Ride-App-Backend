@@ -201,7 +201,7 @@ export const logoutDriver = AsyncHandler(async (req, res) => {
 
 export const refreshAccessToken = AsyncHandler(async (req, res) => {
   const driverRefreshToken =
-    req?.driverRefreshToken ||
+    req.driverRefreshToken ||
     req.header("Authorization")?.replace("Bearer ", "");
 
   if (!driverRefreshToken) throw new ApiError(401, "Unauthorize Request");
