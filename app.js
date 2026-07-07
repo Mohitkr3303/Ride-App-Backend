@@ -13,7 +13,6 @@ app.use(cookieParser());
 app.use(
   cors({
     origin: [
-      "https://ride-app-backend-uydz.onrender.com/api/v1",
       "https://rideappuserside.netlify.app",
       "https://rideappdriverside.netlify.app"
 
