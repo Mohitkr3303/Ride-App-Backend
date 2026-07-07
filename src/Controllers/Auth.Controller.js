@@ -9,7 +9,6 @@ import { RideDetails } from "../Models/rideDetails.model.js";
 import { Payment } from "../Models/payment.model.js";
 import { RideRating } from "../Models/rideRating_Feedback.model.js";
 
-
 const generate_Access_Refresh_Token = async (userId) => {
   try {
     const findUser = await User.findById(userId);
@@ -46,11 +45,7 @@ export const registerUser = AsyncHandler(async (req, res) => {
   const { fullName, password, email, phoneNumber } = req.body;
 
   // validation
-  if (
-    [fullName, email, password, phoneNumber].some(
-      (field) => field === ""
-    )
-  )
+  if ([fullName, email, password, phoneNumber].some((field) => field === ""))
     throw new ApiError(400, "All Fields Are Required");
 
   const UserExisted = await User.findOne({
@@ -76,16 +71,26 @@ export const registerUser = AsyncHandler(async (req, res) => {
 
   const createPaymentMethod = await Payment.create({
     user: newUser._id,
-    type:"cash",
+    type: "cash",
     provider: "cash",
-    isDefault: true
-  })
+    isDefault: true,
+  });
 
-  if(!createPaymentMethod) throw new ApiError(500,"Something Went Wrong While Save Default Payment Method")
+  if (!createPaymentMethod)
+    throw new ApiError(
+      500,
+      "Something Went Wrong While Save Default Payment Method",
+    );
 
   return res
     .status(201)
-    .json(new ApiResponse(201, {newUser,createPaymentMethod}, "New User Create Successfully"));
+    .json(
+      new ApiResponse(
+        201,
+        { newUser, createPaymentMethod },
+        "New User Create Successfully",
+      ),
+    );
 });
 
 export const loginUser = AsyncHandler(async (req, res) => {
@@ -113,9 +118,11 @@ export const loginUser = AsyncHandler(async (req, res) => {
   );
 
   const options = {
-    httpOnly: true,
-    secure: true,
-  };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",   // or "None"
+  path: "/",
+};
 
   console.log("accessToken", accessToken);
   console.log("refreshToken", refreshToken);
@@ -125,7 +132,7 @@ export const loginUser = AsyncHandler(async (req, res) => {
     .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
     .json(
-      new ApiResponse( 
+      new ApiResponse(
         200,
         {
           user: getLoggedInUser,
@@ -153,9 +160,11 @@ export const logOutUser = AsyncHandler(async (req, res) => {
   );
 
   const options = {
-    httpOnly: true,
-    secure: true,
-  };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",   // or "None"
+  path: "/",
+};
 
   return res
     .status(200)
@@ -187,9 +196,11 @@ export const refreshAccessToken = AsyncHandler(async (req, res) => {
   );
 
   const options = {
-    httpOnly: true,
-    secure: true, 
-  };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",   // or "None"
+  path: "/",
+};
 
   return res
     .status(200)

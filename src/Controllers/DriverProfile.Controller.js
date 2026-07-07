@@ -95,6 +95,7 @@ export const deleteDriverAccount = AsyncHandler(async (req, res) => {
   const option = {
     httpOnly: true,
     secure: true,
+sameSite: "None",
   };
 
   return res
