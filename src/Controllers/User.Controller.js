@@ -116,7 +116,7 @@ export const deleteAccount = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: false, // localhost
+    secure: true,
   };
 
   return res

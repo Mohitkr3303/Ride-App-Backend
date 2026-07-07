@@ -89,13 +89,6 @@ export const registerUser = AsyncHandler(async (req, res) => {
 });
 
 export const loginUser = AsyncHandler(async (req, res) => {
-  // get Data From User
-  // check field is not empty
-  // check in database
-  // check password
-  // access and refresh token 
-  // send cookies
-
   const { phoneNumber, password, email } = req.body;
 
   if (!(email || phoneNumber))
@@ -121,7 +114,7 @@ export const loginUser = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: false, // localhost
+    secure: true,
   };
 
   console.log("accessToken", accessToken);
@@ -161,7 +154,7 @@ export const logOutUser = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: false,
+    secure: true,
   };
 
   return res
@@ -195,7 +188,7 @@ export const refreshAccessToken = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: false, // localhost
+    secure: true, 
   };
 
   return res
