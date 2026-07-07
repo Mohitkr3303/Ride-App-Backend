@@ -201,21 +201,19 @@ export const logoutDriver = AsyncHandler(async (req, res) => {
 
 export const refreshAccessToken = AsyncHandler(async (req, res) => {
   const driverRefreshToken =
-    req.driverRefreshToken ||
-    req.header("Authorization")?.replace("Bearer ", "");
+  req.cookies?.driverRefreshToken ||
+  req.header("Authorization")?.replace("Bearer ", "");
 
   if (!driverRefreshToken) throw new ApiError(401, "Unauthorize Request");
 
   const decodedRefreshToken = jwt.verify(
-    driverRefreshToken,
-    process.env.DRIVER_REFRESH_TOKEN_SECRET,
-  );
+  driverRefreshToken,
+  process.env.DRIVER_REFRESH_TOKEN_SECRET
+);
 
   if (!decodedRefreshToken) throw new ApiError(401, "");
 
-  const findUser = await Driver.findById(decodedRefreshToken?._id).select(
-    "-password -refreshToken",
-  );
+  const findUser = await Driver.findById(decodedRefreshToken._id);
 
   if (findUser.refreshToken !== driverRefreshToken)
     throw new ApiError(402, "Refresh Token is Not Matched");
