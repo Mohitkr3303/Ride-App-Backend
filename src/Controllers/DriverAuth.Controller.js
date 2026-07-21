@@ -15,9 +15,6 @@ const generate_Access_And_Refresh_Token_Driver = async (userId) => {
     const generateRefreshToken = await getUser.generateRefreshToken();
     const generateAccessToken = await getUser.generateAccessToken();
 
-    console.log("generateRefreshToken: ", generateRefreshToken);
-    console.log("generateAccessToken: ", generateAccessToken);
-
     getUser.refreshToken = generateRefreshToken;
 
     await getUser.save({ validateBeforeSave: false });
@@ -129,8 +126,6 @@ export const registerDriver = AsyncHandler(async (req, res) => {
 
   if (!findUser) throw new ApiError(400, "Unable to Register User");
 
-  console.log("newUser: ", findUser);
-
   return res
     .status(200)
     .json(new ApiResponse(200, findUser, "Driver Register Successfully"));
@@ -158,11 +153,11 @@ export const loginDriver = AsyncHandler(async (req, res) => {
   );
 
   const options = {
-  httpOnly: true,
-  secure: true,
-  sameSite: "none",   // or "None"
-  path: "/",
-};
+    httpOnly: true,
+    secure: true,
+    sameSite: "none", // or "None"
+    path: "/",
+  };
 
   return res
     .status(200)
@@ -194,50 +189,54 @@ export const logoutDriver = AsyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .clearCookie(driverRefreshToken, option)
-    .clearCookie(driverAccessToken, option)
+    .clearCookie("driverRefreshToken", option)
+    .clearCookie("driverAccessToken", option)
     .json(new ApiResponse(200, {}, "Driver Logout Successfully"));
 });
 
 export const refreshAccessToken = AsyncHandler(async (req, res) => {
   const driverRefreshToken =
-  req.cookies?.driverRefreshToken ||
-  req.header("Authorization")?.replace("Bearer ", "");
+    req.cookies?.driverRefreshToken ||
+    req.header("Authorization")?.replace("Bearer ", "");
 
   if (!driverRefreshToken) throw new ApiError(401, "Unauthorize Request");
 
   const decodedRefreshToken = jwt.verify(
-  driverRefreshToken,
-  process.env.DRIVER_REFRESH_TOKEN_SECRET
-);
+    driverRefreshToken,
+    process.env.DRIVER_REFRESH_TOKEN_SECRET,
+  );
 
   if (!decodedRefreshToken) throw new ApiError(401, "");
 
   const findUser = await Driver.findById(decodedRefreshToken._id);
 
+  if (!findUser) {
+    throw new ApiError(401, "Driver not found");
+  }
+
   if (findUser.refreshToken !== driverRefreshToken)
     throw new ApiError(402, "Refresh Token is Not Matched");
 
-  const { generateAccessToken, new_generateRefreshToken } =
-    await generate_Access_And_Refresh_Token_Driver(findUser?._id);
+  const { generateAccessToken, generateRefreshToken } =
+    await generate_Access_And_Refresh_Token_Driver(findUser._id);
 
   const options = {
-  httpOnly: true,
-  secure: true,
-  sameSite: "none",   // or "None"
-  path: "/",
-};
+    httpOnly: true,
+    secure: true,
+    sameSite: "none", // or "None"
+    path: "/",
+  };
 
   return res
     .status(200)
     .cookie("driverAccessToken", generateAccessToken, options)
-    .cookie("driverRefreshToken", new_generateRefreshToken, options)
+    .cookie("driverRefreshToken", generateRefreshToken, options)
     .json(
       new ApiResponse(
         200,
         {
-          new_generateRefreshToken,
           generateAccessToken,
+          generateRefreshToken,
         },
         "Token Re-Generate Successfully",
       ),

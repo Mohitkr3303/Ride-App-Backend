@@ -67,8 +67,6 @@ export const registerUser = AsyncHandler(async (req, res) => {
 
   if (!newUser) throw new ApiError(500, "User Can't Create Successfully");
 
-  console.log("newUser: ", newUser);
-
   const createPaymentMethod = await Payment.create({
     user: newUser._id,
     type: "cash",
@@ -123,9 +121,6 @@ export const loginUser = AsyncHandler(async (req, res) => {
   sameSite: "none",   // or "None"
   path: "/",
 };
-
-  console.log("accessToken", accessToken);
-  console.log("refreshToken", refreshToken);
 
   return res
     .status(200)

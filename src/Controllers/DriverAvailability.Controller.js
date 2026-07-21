@@ -7,7 +7,6 @@ export const toggleAvailability = AsyncHandler(async (req, res) => {
 
   const { driverStatus } = req.body;
 
-  console.log("driverStatus: ",driverStatus)
 
   if (!driverStatus) {
     throw new ApiError(400, "Status is empty");
@@ -18,8 +17,6 @@ export const toggleAvailability = AsyncHandler(async (req, res) => {
   }
 
   const driver = req?.driver;
-
-  console.log("driver: ",driver)
 
   if (!driver) {
     throw new ApiError(401, "Unauthorized request");
