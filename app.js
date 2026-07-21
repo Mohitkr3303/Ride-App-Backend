@@ -35,5 +35,5 @@ app.use("/api/v1/Rider",RiderRouter);
 
 // Driver routes declaration
 app.use("/api/v1/driver",DriverRoute);
-
+ 
 export { app ,worker};
